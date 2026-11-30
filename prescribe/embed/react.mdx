@@ -81,8 +81,6 @@ Find or add a patient, then edit them. Each field the prescriber fills in is syn
 | Prop | Type | Description |
 | --- | --- | --- |
 | `patient` | `string \| PatientInput \| Patient` | The patient. Without it, someone to find or add. |
-| `locked` | `boolean` | Read-only, with no **Change patient**. |
-| `fixed` | `boolean` | No **Change patient**, but still editable. |
 | `onPatient` | `(patient \| null) => void` | The patient once Photon has a record, and again when it changes. `null` on **Change patient**. |
 
 ## PhotonPrescription
