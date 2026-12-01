@@ -142,8 +142,7 @@
               "network/mcp",
               "network/mcp/connect",
               "network/mcp/prescribing",
-              "network/mcp/fulfillment",
-              "network/mcp/admin"
+              "network/mcp/fulfillment"
             ]
           },
           {
@@ -195,6 +194,10 @@
     "timestamp": true
   },
   "redirects": [
+    {
+      "source": "/network/mcp/admin",
+      "destination": "/network/mcp/connect"
+    },
     {
       "source": "/embed",
       "destination": "/prescribe/overview"
