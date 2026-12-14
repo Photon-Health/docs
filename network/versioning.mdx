@@ -1,0 +1,45 @@
+---
+title: "Versioning"
+description: "How the Network schema changes, how Photon deprecates fields, and how to stay ahead of removals."
+icon: "code-branch"
+---
+
+The Network API has one version. There's no version in the URL or in a header. The schema changes in place, under the rules on this page.
+
+## Get the schema
+
+The current schema is published as SDL. You don't need a token to download it:
+
+```text
+https://network.neutron.health/schema.graphql
+```
+
+Use it to generate types, or diff it against your copy to see what changed. Production's schema is at `https://network.photon.health/schema.graphql`. {/* TODO(launch): remove the warning below once services#2437 is deployed to both environments. */}
+
+<Warning>⚠️ The SDL file is not live yet. Until it is, introspect the endpoint as described in [Making requests](/network/graphql).</Warning>
+
+## Changes that don't break you
+
+Photon adds to the schema at any time, without notice:
+
+- New types, queries and mutations
+- New optional fields and arguments
+- New fields on a payload or a result type
+
+Write clients that ignore fields they don't request. Read each union's `__typename` and handle an unknown type, so a new result type doesn't break you. See [Errors](/network/errors).
+
+## Changes that break you
+
+A breaking change removes or renames something, or makes an optional argument required. Photon makes a breaking change only after it deprecates the element:
+
+1. The element gets `@deprecated`. Its reason names the replacement and ends with a removal date: `Remove after YYYY-MM-DD.`
+2. The deprecation is listed in the [changelog](/changelog).
+3. After the removal date, Photon can remove the element.
+
+Every schema change is checked before it ships. A change that removes an element before its removal date is blocked. A breaking change without a deprecation is reserved for security and patient-safety fixes, and is listed in the changelog with the reason.
+
+## Stay ahead of removals
+
+- Read deprecations from the schema. Most GraphQL clients and code generators warn when an operation uses a deprecated field.
+- Subscribe to the [changelog's RSS feed](/changelog).
+- Name your application. Photon records which clients still use a deprecated element, and contacts them before the removal date. Send the `apollographql-client-name` and `apollographql-client-version` headers, or set `client` and `sourceVersion` in each mutation's [`metadata`](/network/graphql#metadata).

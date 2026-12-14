@@ -133,7 +133,8 @@
               "network/changes",
               "network/screening",
               "network/errors",
-              "network/reference"
+              "network/reference",
+              "network/versioning"
             ]
           },
           {
