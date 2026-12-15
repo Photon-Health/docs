@@ -13,7 +13,7 @@ Use this setup to add Neutron to the chat app you already use, including ChatGPT
 1. [Create a Neutron account](https://photonhealth.com/onboard#developer).
 2. In your chat client's settings, add a custom MCP server or remote connector. Name it **Neutron** and use [ai.neutron.health](https://ai.neutron.health) as the server address.
 3. Choose OAuth sign-in. If the client asks how to register, choose CIMD or its published client identity.
-4. Save the connection and sign in with your Neutron account. Select your organization when prompted.
+4. Save the connection and sign in with your Neutron account.
 5. Install or enable the connection in your conversation, then ask it to send a prescription.
 
 In ChatGPT, open **Plugins**, select **+ → Add custom MCP server**, and use the Neutron address and OAuth settings above. Create the plugin, install it, then select it with `@` in your chat. See [ChatGPT's custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server) for account and workspace requirements.
@@ -59,6 +59,10 @@ We do not plan to support DCR. Choose CIMD when building a new OAuth integration
 
 Client approval is separate from a user's access to their organization and records. A successful connection only permits the actions that their account is authorized to take.
 
+## Organization access
+
+Network determines which organization to use from the caller's credentials. If a provider's credentials specify no organization, Network uses the organization the provider joined most recently. Omit `organizationId` from MCP tool calls.
+
 ## Use existing API credentials
 
 Your own agent can also use a regular Photon Application or Backend client to obtain a token through your existing authentication flow. Configure its MCP transport to send that token as:
@@ -76,7 +80,7 @@ A machine token can prepare drafts but cannot sign prescriptions. Hand drafts to
 ## Connection problems
 
 - **Client not approved:** use a supported production client or ask support to whitelist yours. For development, use Neutron.
-- **`ORGANIZATION_REQUIRED`:** follow the [organization setup steps](/network/mcp/admin#organizations). Check the environment and contact your administrator or Photon support if access is blocked.
+- **`NO_ORGANIZATION_MEMBERSHIP`:** open the returned `details.onboardingUrl` to set up an organization in Prescribe, then retry the same tool call. Preserve the full URL, including its query string.
 - **`VERIFICATION_REQUIRED`:** open the returned `details.verifyUrl` to complete clinician verification in Prescribe, then return and retry the same signing or submission call. Preserve the full URL, including its query string. Verification does not replace review and approval of the prescription.
 - **Expired sign-in:** reconnect the client. If an earlier write had an unknown outcome, inspect the existing record before repeating it.
 
