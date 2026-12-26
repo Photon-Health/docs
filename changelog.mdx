@@ -25,6 +25,10 @@ Durable concepts, such as [records and the send](/architecture), [permissions](/
 
 ## Changes
 
+<Update label="December 1, 2026" tags={["MCP"]}>
+  Removed the `organizations` tool and the `organizationId` input from MCP. Network resolves the organization from the caller's credentials and membership. See [Organization access](/network/mcp/connect#organization-access).
+</Update>
+
 <Update label="November 20, 2026" tags={["Prescribe"]}>
   **Packages:** `2.0.0-rc.2` of `@photonhealth/react` and `@photonhealth/client` is on npm under the `rc` tag. See [Release candidates](/prescribe/embed/release-candidates).
 
@@ -38,7 +42,7 @@ Durable concepts, such as [records and the send](/architecture), [permissions](/
   - Production Network is available. Removed the obsolete endpoint launch warning.
   - Updated GraphQL examples for patient `contact`, `me` caller types, `routablePharmacies`, offer prices and `fulfillment.exceptions`.
   - Replaced the old sig lookup with `treatment.templates` and removed the template-application limitation.
-  - Refreshed [MCP](/network/mcp) tools and client setup, with organization tools in [Admin](/network/mcp/admin).
+  - Refreshed [MCP](/network/mcp) tools and client setup.
   - Clarified that the public [SDK release candidates](/prescribe/embed/release-candidates) still use an older schema.
 </Update>
 
